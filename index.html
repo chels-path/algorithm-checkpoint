@@ -1,0 +1,40 @@
+Algorithm: AnalyzeSentence
+Input: A sentence ending with a point (.)
+Output: Sentence length, number of words, number of vowels
+
+BEGIN
+    // Initialize counters
+    SET charCount = 0
+    SET wordCount = 0
+    SET vowelCount = 0
+    
+    // Read the first character
+    READ character
+    
+    // Process characters until we reach the point
+    WHILE character ≠ '.' DO
+        // Increment character counter
+        charCount = charCount + 1
+        
+        // Check if the character is a vowel (case insensitive)
+        IF character IN {'a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U'} THEN
+            vowelCount = vowelCount + 1
+        END IF
+        
+        // Check if this is a space (indicates a word boundary)
+        IF character = ' ' THEN
+            wordCount = wordCount + 1
+        END IF
+        
+        // Read the next character
+        READ character
+    END WHILE
+    
+    // Add 1 to wordCount for the last word (since we count spaces, not words directly)
+    wordCount = wordCount + 1
+    
+    // Display results
+    PRINT "Sentence length (including spaces but excluding the point): " + charCount
+    PRINT "Number of words: " + wordCount
+    PRINT "Number of vowels: " + vowelCount
+END
